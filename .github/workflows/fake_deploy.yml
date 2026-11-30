@@ -1,0 +1,26 @@
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "部署環境"
+        type: choice
+        options: [staging, production]
+        default: staging
+      version:
+        description: "版本 tag"
+        type: string
+        default: latest
+  jobs:
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Show deploy target
+          run: |
+            echo "Event: ${{ github.event_name }}"
+            echo "Env: ${{ inputs.environment || 'staging' }}"
+            echo "Version: ${{ inputs.version || 'latest' }}"
+        - name: Production warning
+          if: ${{ inputs.environment == 'production' }}
+          run: echo "Deploying to PRODUCTION!"
