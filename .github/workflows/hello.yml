@@ -1,17 +1,27 @@
-name: Hello GitHub Actions
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      environment:
+        description: "部署環境"
+        type: choice
+        options: [staging, production]
+        default: staging
+      version:
+        description: "版本 tag"
+        type: string
+        default: latest
+        required: true
 jobs:
-  greeting:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Say Hello
-        run: echo "Hello, GitHub Actions!"
-      - name: Show System Info
+      - name: Show deploy target
         run: |
-          echo "Go: $(go version)"
-      - name: Show GitHub Context
-        run: |
-          echo "Repo: ${{ github.repository }}"
+          echo "Event: ${{ github.event_name }}"
+          echo "Env: ${{ inputs.environment || 'staging' }}"
+          echo "Version: ${{ inputs.version || 'latest' }}"
+      - name: Production warning
+        if: ${{ inputs.environment == 'production' }}
+        run: echo "Deploying to PRODUCTION!"
