@@ -10,6 +10,8 @@ jobs:
       - name: Say Hello
         run: echo "Hello, GitHub Actions!"
       - name: Show System Info
-        run: echo "Go: $(go version)" 
+        run: |
+          echo "Go: $(go version)"
       - name: Show GitHub Context
-        run: echo "Repo: ${{ github.repository }}"
+        run: |
+          echo "Repo: ${{ github.repository }}"
