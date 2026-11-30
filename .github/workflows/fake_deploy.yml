@@ -16,16 +16,16 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      TARGET_ENV: ${{ inputs.environment || 'staging' }}
+      VERSION: ${{ inputs.version || 'latest' }}
     steps:
-      - name: Show deploy target
-        env:
-          DEPLOY_ENV: ${{ inputs.environment || 'staging' }}
-          VERSION: ${{ inputs.version || 'latest' }}
-        run: |
-          echo "Event: $GITHUB_EVENT_NAME"
-          echo "Env: $DEPLOY_ENV"
-          echo "Version: $VERSION"
-
       - name: Production warning
-        if: ${{ inputs.environment == 'production' }}
-        run: echo "Deploying to PRODUCTION!"
+        if: ${{ env.TARGET_ENV == 'production' }}
+        run: echo "Deploying to PRODUCTION, be careful"
+      - name: Deploy (simulated)
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Pulling ghcr.io/nycu-sdc/app:$VERSION"
+          echo "Restarting app on $TARGET_ENV server"
+          echo "$TARGET_ENV is now running $VERSION"
