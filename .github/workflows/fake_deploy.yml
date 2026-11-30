@@ -12,15 +12,20 @@ on:
         description: "版本 tag"
         type: string
         default: latest
-  jobs:
-    deploy:
-      runs-on: ubuntu-latest
-      steps:
-        - name: Show deploy target
-          run: |
-            echo "Event: ${{ github.event_name }}"
-            echo "Env: ${{ inputs.environment || 'staging' }}"
-            echo "Version: ${{ inputs.version || 'latest' }}"
-        - name: Production warning
-          if: ${{ inputs.environment == 'production' }}
-          run: echo "Deploying to PRODUCTION!"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show deploy target
+        env:
+          DEPLOY_ENV: ${{ inputs.environment || 'staging' }}
+          VERSION: ${{ inputs.version || 'latest' }}
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Env: $DEPLOY_ENV"
+          echo "Version: $VERSION"
+
+      - name: Production warning
+        if: ${{ inputs.environment == 'production' }}
+        run: echo "Deploying to PRODUCTION!"
