@@ -1,0 +1,14 @@
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  fetch-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch repository info
+        run: curl -s "https://api.github.com/repos/${{ github.repository }}" > repo.json
+      - name: Show star count
+        run: STARS=$(jq -e .stars repo.json) # 欄位名故意寫錯
+      - name: Show description
+        run: jq -r .description repo.json
